@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e7ebf2">
+<script>
+(function(){var t;try{t=localStorage.getItem('bip-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<title>Школа робота Бипа</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#e7ebf2;
+  --surface:#f2f4f8;
+  --surface-soft:#dfe4ed;
+  --text:#1b2435;
+  --muted:#4f5b72;
+  --line:#cad2e0;
+  --line-strong:#b0bccf;
+  --accent:#2563eb;
+  --accent-hover:#1d4ed8;
+  --accent-soft:#dbe6fb;
+  --accent-t:#ffffff;
+  --good:#0f8a52;
+  --good-soft:#dcefe6;
+  --amber:#d97706;
+  --code:#141b29;
+  --code-t:#e8eefc;
+  --paper:#eef1f6;
+  --paper-grid:#d2d9e5;
+  --paper-ax:#7c89a0;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.05);
+  --font:"Manrope",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f141e;
+  --surface:#161d2b;
+  --surface-soft:#1d2638;
+  --text:#edf1f8;
+  --muted:#9aa6bd;
+  --line:#273247;
+  --line-strong:#37455f;
+  --accent:#5b93ff;
+  --accent-hover:#7aa7ff;
+  --accent-soft:rgba(91,147,255,.14);
+  --accent-t:#0c1424;
+  --good:#42d392;
+  --good-soft:rgba(66,211,146,.12);
+  --amber:#f5b942;
+  --code:#0b1019;
+  --code-t:#e6edfb;
+  --paper:#f8fafc;
+  --paper-grid:#cbd5e1;
+  --paper-ax:#64748b;
+  --shadow:0 1px 2px rgba(0,0,0,.22),0 8px 24px rgba(0,0,0,.18);
+}
+.theme-anim,.theme-anim *{transition:background-color .22s ease,border-color .22s ease,color .22s ease!important}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.55;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+/* фоновые слои плавного свечения под активный курс */
+.bg-layer{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:0;
+  transition:opacity .65s cubic-bezier(.22,1,.36,1);
+}
+.bg-layer.is-active{opacity:1}
+.bg-layer[data-k="6"]{background:radial-gradient(circle at 74% 44%,rgba(15,138,82,.14) 0%,rgba(15,138,82,.04) 36%,transparent 66%),radial-gradient(circle at 18% 58%,rgba(15,138,82,.07) 0%,transparent 48%)}
+.bg-layer[data-k="7"]{background:radial-gradient(circle at 74% 44%,rgba(37,99,235,.15) 0%,rgba(37,99,235,.04) 36%,transparent 66%),radial-gradient(circle at 18% 58%,rgba(37,99,235,.07) 0%,transparent 48%)}
+.bg-layer[data-k="8"]{background:radial-gradient(circle at 74% 44%,rgba(109,40,217,.14) 0%,rgba(109,40,217,.04) 36%,transparent 66%),radial-gradient(circle at 18% 58%,rgba(109,40,217,.07) 0%,transparent 48%)}
+.bg-layer[data-k="9"]{background:radial-gradient(circle at 74% 44%,rgba(194,65,12,.14) 0%,rgba(194,65,12,.04) 36%,transparent 66%),radial-gradient(circle at 18% 58%,rgba(194,65,12,.07) 0%,transparent 48%)}
+.bg-layer[data-k="10"]{background:radial-gradient(circle at 74% 44%,rgba(8,145,178,.14) 0%,rgba(8,145,178,.04) 36%,transparent 66%),radial-gradient(circle at 18% 58%,rgba(8,145,178,.07) 0%,transparent 48%)}
+:root[data-theme="dark"] .bg-layer[data-k="6"]{background:radial-gradient(circle at 74% 44%,rgba(66,211,146,.24) 0%,rgba(66,211,146,.07) 36%,transparent 66%),radial-gradient(circle at 18% 58%,rgba(66,211,146,.1) 0%,transparent 48%)}
+:root[data-theme="dark"] .bg-layer[data-k="7"]{background:radial-gradient(circle at 74% 44%,rgba(91,147,255,.26) 0%,rgba(91,147,255,.07) 36%,transparent 66%),radial-gradient(circle at 18% 58%,rgba(91,147,255,.11) 0%,transparent 48%)}
+:root[data-theme="dark"] .bg-layer[data-k="8"]{background:radial-gradient(circle at 74% 44%,rgba(167,139,250,.26) 0%,rgba(167,139,250,.07) 36%,transparent 66%),radial-gradient(circle at 18% 58%,rgba(167,139,250,.11) 0%,transparent 48%)}
+:root[data-theme="dark"] .bg-layer[data-k="9"]{background:radial-gradient(circle at 74% 44%,rgba(251,146,60,.24) 0%,rgba(251,146,60,.07) 36%,transparent 66%),radial-gradient(circle at 18% 58%,rgba(251,146,60,.1) 0%,transparent 48%)}
+:root[data-theme="dark"] .bg-layer[data-k="10"]{background:radial-gradient(circle at 74% 44%,rgba(56,189,248,.24) 0%,rgba(56,189,248,.07) 36%,transparent 66%),radial-gradient(circle at 18% 58%,rgba(56,189,248,.1) 0%,transparent 48%)}
+
+main{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:18px 28px 48px}
+h1,h2,h3{font-family:var(--font);margin:0;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .12s ease}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:inherit}
+
+/* ---------- шапка (3 зоны) ---------- */
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+  padding:0 0 14px;border-bottom:1px solid var(--line);
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--text);font-weight:800;font-size:17px;letter-spacing:-.02em;
+  text-decoration:none;white-space:nowrap;flex:none;
+}
+.brand-dot{
+  width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--accent);
+}
+.brand-dot svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.brand-dot svg .eye-dot{fill:currentColor;stroke:none}
+.top-nav{display:flex;align-items:center;gap:24px;min-width:0}
+.top-nav a{
+  font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+  white-space:nowrap;flex:none;padding:4px 0;
+  border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;
+}
+.top-nav a:hover{color:var(--text);border-bottom-color:var(--line-strong)}
+.top-actions{display:flex;align-items:center;gap:10px;flex:none}
+.home-btn{
+  display:inline-flex;align-items:center;gap:8px;height:40px;
+  padding:0 14px;border-radius:10px;white-space:nowrap;flex:none;
+  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+  color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease;
+}
+.home-btn svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.home-btn .arr{margin-right:-2px;transition:transform .16s ease}
+.home-btn:hover,.home-btn:focus-visible{background:var(--accent);border-color:var(--accent);color:var(--accent-t);outline:none}
+.home-btn:hover .arr{transform:translateX(-3px)}
+.theme-btn{
+  flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;padding:0;
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+}
+.theme-btn:hover{background:var(--surface-soft);color:var(--text);border-color:var(--line-strong)}
+.theme-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .sun{display:none}
+:root[data-theme="dark"] .theme-btn .sun{display:block}
+:root[data-theme="dark"] .theme-btn .moon{display:none}
+
+/* ---------- кнопки ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--accent);color:var(--accent-t);font-weight:700;font-size:15px;
+  padding:11px 20px;border-radius:10px;border:1px solid transparent;
+  text-decoration:none;white-space:nowrap;flex:none;
+}
+.btn:hover{background:var(--accent-hover)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--text);
+  font-size:13px;font-weight:700;border-radius:9px;white-space:nowrap;flex:none;
+}
+.btn-ghost:hover{background:var(--surface-soft);border-color:var(--muted)}
+.btn-ghost svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- главный экран: шапка над равной сеткой ---------- */
+.hero-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px 40px;
+  margin-top:26px;
+}
+.hero-copy{min-width:0;max-width:620px}
+.hero-copy h1{
+  font-size:clamp(30px,4vw,42px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-.035em;
+  color:var(--text);
+}
+.intro-lead{
+  margin:10px 0 0;
+  color:var(--muted);
+  font-size:15.5px;
+  line-height:1.52;
+  max-width:56ch;
+}
+.intro-bip{
+  display:flex;align-items:center;gap:14px;
+  flex:none;
+  padding:10px 16px;
+  border-radius:14px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  min-width:255px;
+}
+.intro-bip .robot{width:52px;height:60px;flex:none}
+.intro-say{
+  font-size:13.5px;line-height:1.4;color:var(--muted);min-height:2.8em;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.intro-say strong{color:var(--text);font-weight:800;font-size:14.5px}
+.caret{
+  display:inline-block;width:2px;height:1em;background:var(--accent);
+  vertical-align:-2px;margin-left:2px;animation:caret .85s steps(1) infinite;
+}
+@keyframes caret{50%{opacity:0}}
+
+.robot{transform-origin:50% 100%;animation:bob 3s ease-in-out infinite}
+.robot svg{width:100%;height:100%;overflow:visible}
+.robot .face-s,.robot .face-a,.robot .brow,.robot .steam{display:none}
+.robot .eye{fill:#5ee0ff;animation:blink 4.8s infinite}
+.robot .ball{fill:#f59e0b}
+.robot .armR{transform-box:fill-box;transform-origin:50% 10%;animation:wave 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes blink{0%,92%,100%{opacity:1}95%,97%{opacity:.15}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg)}}
+
+/* список курсов — строго вровень с превью справа */
+.catalog{margin-top:24px}
+.catalog-lab{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:700;
+}
+.courses-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);
+  gap:18px 28px;
+  align-items:stretch;
+}
+.course-list{
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-direction:column;gap:10px;
+  height:100%;
+  border-top:0;
+}
+.course-list li{display:flex;flex:1;min-height:0;border-bottom:0}
+.crow{
+  --c:#2563eb;
+  --badge-fg:#ffffff;
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:68px minmax(0,1fr) auto;
+  align-items:stretch;
+  width:100%;
+  height:100%;
+  padding:0;
+  text-decoration:none;
+  color:var(--text);
+  border-radius:10px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(15,23,42,.04);
+  transition:background-color .28s cubic-bezier(.22,1,.36,1),border-color .28s cubic-bezier(.22,1,.36,1),box-shadow .32s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),opacity .26s ease;
+}
+:root[data-theme="dark"] .crow{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 1px 3px rgba(0,0,0,.22);
+}
+.crow::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--c);
+  transition:width .26s cubic-bezier(.22,1,.36,1);
+}
+.crow[data-k="6"],.thumb[data-k="6"],.preview-card[data-k="6"]{--c:#0f8a52;--badge-fg:#ffffff}
+.crow[data-k="7"],.thumb[data-k="7"],.preview-card[data-k="7"]{--c:#2563eb;--badge-fg:#ffffff}
+.crow[data-k="8"],.thumb[data-k="8"],.preview-card[data-k="8"]{--c:#6d28d9;--badge-fg:#ffffff}
+.crow[data-k="9"],.thumb[data-k="9"],.preview-card[data-k="9"]{--c:#c2410c;--badge-fg:#ffffff}
+.crow[data-k="10"],.thumb[data-k="10"],.preview-card[data-k="10"]{--c:#0891b2;--badge-fg:#ffffff}
+:root[data-theme="dark"] .crow[data-k="6"],:root[data-theme="dark"] .thumb[data-k="6"],:root[data-theme="dark"] .preview-card[data-k="6"]{--c:#42d392;--badge-fg:#072014}
+:root[data-theme="dark"] .crow[data-k="7"],:root[data-theme="dark"] .thumb[data-k="7"],:root[data-theme="dark"] .preview-card[data-k="7"]{--c:#5b93ff;--badge-fg:#0c1424}
+:root[data-theme="dark"] .crow[data-k="8"],:root[data-theme="dark"] .thumb[data-k="8"],:root[data-theme="dark"] .preview-card[data-k="8"]{--c:#a78bfa;--badge-fg:#1a1033}
+:root[data-theme="dark"] .crow[data-k="9"],:root[data-theme="dark"] .thumb[data-k="9"],:root[data-theme="dark"] .preview-card[data-k="9"]{--c:#fb923c;--badge-fg:#281104}
+:root[data-theme="dark"] .crow[data-k="10"],:root[data-theme="dark"] .thumb[data-k="10"],:root[data-theme="dark"] .preview-card[data-k="10"]{--c:#38bdf8;--badge-fg:#06202e}
+
+.course-list.has-active .crow:not(.is-active){
+  opacity:.68;
+}
+.crow.is-active{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 9%,var(--surface)) 0%,var(--surface) 62%);
+  border-color:color-mix(in srgb,var(--c) 56%,var(--line));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 26px color-mix(in srgb,var(--c) 14%,transparent),0 2px 6px rgba(15,23,42,.05);
+  transform:translateX(6px);
+  z-index:2;
+}
+:root[data-theme="dark"] .crow.is-active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--c) 24%,transparent);
+}
+.crow.is-active::before{width:4px}
+
+.crow-num{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:10px 6px 10px 9px;
+  background:color-mix(in srgb,var(--c) 6%,var(--surface));
+  border-right:1px solid var(--line);
+  color:var(--c);
+  font-family:var(--mono);
+  transition:background-color .28s cubic-bezier(.22,1,.36,1),color .24s ease,border-color .28s ease;
+}
+.crow-num strong{
+  font-size:21px;font-weight:700;line-height:1;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+}
+.crow-num small{
+  font-family:var(--font);font-size:9.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+  transition:color .24s ease,opacity .24s ease;
+}
+.crow.is-active .crow-num{
+  background:var(--c);color:var(--badge-fg);
+  border-right-color:transparent;
+}
+.crow.is-active .crow-num small{
+  color:var(--badge-fg);opacity:.82;
+}
+
+.crow-body{
+  min-width:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:12px 16px;
+}
+.crow-title-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px}
+.crow-title-line b{font-size:16.5px;font-weight:800;letter-spacing:-.018em;color:var(--text)}
+.crow-title-line span{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--c);letter-spacing:.01em}
+.crow-topics{
+  margin-top:3px;font-size:13px;color:var(--muted);line-height:1.38;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.crow-go{
+  display:flex;align-items:center;justify-content:center;
+  padding:0 16px 0 4px;
+  white-space:nowrap;
+}
+.crow-arrow{
+  width:34px;height:34px;border-radius:8px;
+  display:grid;place-items:center;
+  background:var(--surface-soft);
+  border:1px solid var(--line);
+  color:var(--muted);
+  transition:background-color .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,color .22s ease,transform .24s cubic-bezier(.22,1,.36,1);
+}
+.crow-arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.crow.is-active .crow-arrow{
+  background:var(--c);border-color:var(--c);color:var(--badge-fg);
+}
+.crow.is-active .crow-arrow svg{transform:translateX(2px)}
+
+.crow.is-wip{cursor:default}
+.crow.is-wip .crow-num{background:var(--surface-soft)}
+.crow.is-wip.is-active .crow-num{background:var(--c);color:var(--badge-fg)}
+.crow-status{
+  font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--muted);
+  padding-right:2px;
+}
+
+/* правая колонка: живая сцена, строго одной высоты со списком курсов */
+.stage-col{min-width:0;display:flex;flex-direction:column;height:100%}
+.preview-card{
+  --c:var(--line-strong);--badge-fg:#ffffff;
+  height:100%;
+  display:flex;flex-direction:column;gap:12px;
+  padding:18px 20px;
+  border:1px solid var(--line-strong);
+  border-radius:12px;
+  background:var(--surface);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),var(--shadow);
+  transition:border-color .24s ease,background-color .24s ease,box-shadow .28s ease;
+}
+:root[data-theme="dark"] .preview-card{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--shadow);
+}
+.preview-card[data-k]{
+  border-color:color-mix(in srgb,var(--c) 48%,var(--line));
+  background:color-mix(in srgb,var(--c) 3%,var(--surface));
+  box-shadow:0 2px 6px rgba(15,23,42,.05),0 14px 32px color-mix(in srgb,var(--c) 12%,transparent);
+}
+.preview-card[data-k] .pv-title{color:var(--text)}
+.preview-card[data-k] .btn{background:var(--c);color:var(--badge-fg)}
+.preview-card[data-k] .btn:hover{background:color-mix(in srgb,var(--c) 88%,#000)}
+:root[data-theme="dark"] .preview-card[data-k] .btn:hover{background:color-mix(in srgb,var(--c) 88%,#fff)}
+.preview-card.swap{opacity:.82}
+.pv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.pv-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+.pv-morph-badge{
+  width:28px;height:28px;border-radius:6px;flex:none;
+  display:grid;place-items:center;
+  background:var(--surface-soft);color:var(--muted);
+  border:1px solid var(--line-strong);
+  font-family:var(--mono);font-size:11.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;
+  transition:background-color .28s cubic-bezier(.22,1,.36,1),color .22s ease,border-color .28s ease;
+}
+.preview-card[data-k] .pv-morph-badge{
+  background:var(--c);color:var(--badge-fg);border-color:transparent;
+  border-radius:6px;
+}
+.pv-morph-badge.is-pop{animation:badgeMorph .42s cubic-bezier(.22,1,.36,1)}
+@keyframes badgeMorph{
+  0%{transform:scale(.55) rotate(-14deg);opacity:.2}
+  65%{transform:scale(1.1) rotate(3deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+.pv-title{font-size:16px;font-weight:800;color:var(--text);letter-spacing:-.015em;transition:color .22s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-sub{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
+
+.pv-viewport{
+  position:relative;
+  flex:1;
+  min-height:236px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:16px;
+  border-radius:12px;
+  background-color:var(--surface-soft);
+  background-image:radial-gradient(color-mix(in srgb,var(--line-strong) 68%,transparent) 1px,transparent 1px);
+  background-size:14px 14px;
+  overflow:hidden;
+}
+/* морфинг-фигура на фоне сцены — плавно перетекает как слайд в PowerPoint */
+.pv-morph-orb{
+  position:absolute;z-index:0;pointer-events:none;
+  width:156px;height:156px;border-radius:50%;
+  left:50%;top:50%;
+  background:var(--accent);opacity:.09;
+  transform:translate(-50%,-50%) scale(1) rotate(0deg);
+  transition:transform .6s cubic-bezier(.22,1,.36,1),border-radius .6s cubic-bezier(.22,1,.36,1),width .6s cubic-bezier(.22,1,.36,1),height .6s cubic-bezier(.22,1,.36,1),background-color .48s ease,opacity .4s ease;
+}
+.preview-card[data-k="6"] .pv-morph-orb{width:196px;height:196px;border-radius:36px;background:var(--c);opacity:.15;transform:translate(-26%,-62%) rotate(18deg) scale(1.06)}
+.preview-card[data-k="7"] .pv-morph-orb{width:236px;height:146px;border-radius:56px;background:var(--c);opacity:.14;transform:translate(-64%,-34%) rotate(-8deg) scale(1.04)}
+.preview-card[data-k="8"] .pv-morph-orb{width:176px;height:210px;border-radius:70px 28px 70px 28px;background:var(--c);opacity:.16;transform:translate(-66%,-54%) rotate(10deg) scale(1.04)}
+.preview-card[data-k="9"] .pv-morph-orb{width:224px;height:156px;border-radius:44% 56% 38% 62% / 58% 42% 58% 42%;background:var(--c);opacity:.14;transform:translate(-34%,-34%) rotate(-12deg) scale(1.05)}
+.preview-card[data-k="10"] .pv-morph-orb{width:210px;height:178px;border-radius:26px 64px 26px 64px;background:var(--c);opacity:.14;transform:translate(-38%,-58%) rotate(-14deg) scale(1.05)}
+
+.pv-scene{
+  position:relative;z-index:2;
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.pv-scene.is-entering{animation:sceneMorphIn .4s cubic-bezier(.22,1,.36,1)}
+@keyframes sceneMorphIn{
+  from{opacity:0;transform:translateY(14px) scale(.92)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.morph-fly{
+  position:fixed;z-index:40;pointer-events:none;
+  display:grid;place-items:center;
+  font-family:var(--mono);font-size:15px;font-weight:700;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 10px 26px rgba(15,23,42,.2);
+  will-change:transform,opacity,border-radius;
+}
+
+/* спокойная заглушка, когда курсор убран или ждём таймер */
+.pv-idle{
+  position:relative;
+  width:100%;height:100%;
+  min-height:196px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+}
+.pv-idle-stage{
+  position:relative;width:142px;height:142px;
+  display:grid;place-items:center;
+}
+.pv-idle-ring{
+  position:absolute;inset:8px;border-radius:50%;
+  border:1.5px dashed color-mix(in srgb,var(--accent) 34%,var(--line-strong));
+  animation:orbitSpin 34s linear infinite;
+}
+.pv-idle-ring::before{
+  content:"";position:absolute;top:-3.5px;left:50%;width:6px;height:6px;margin-left:-3px;
+  border-radius:50%;background:var(--accent);opacity:.6;
+}
+.pv-idle-ring-inner{
+  position:absolute;inset:26px;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--line-strong) 58%,transparent);
+  animation:orbitSpin 26s linear infinite reverse;
+}
+.pv-idle-bot{position:relative;z-index:2;width:68px;height:80px}
+.pv-idle-hint{
+  font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em;
+}
+.pv-wait-track{
+  --wait-c:var(--accent);
+  width:148px;height:3.5px;border-radius:999px;overflow:hidden;
+  background:color-mix(in srgb,var(--line-strong) 72%,transparent);
+  opacity:0;transition:opacity .16s ease;
+}
+.pv-wait-track.is-waiting{opacity:1}
+.pv-wait-fill{
+  display:block;width:100%;height:100%;border-radius:inherit;
+  background:var(--wait-c);
+  transform-origin:left center;
+  transform:scaleX(0);
+}
+.pv-wait-track.is-waiting .pv-wait-fill{
+  transform:scaleX(1);
+  transition:transform .5s linear;
+}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+
+/* мини-сцены внутри .pv-viewport */
+.pv-turtle-svg{
+  display:block;width:200px;height:200px;border-radius:12px;
+  background:var(--paper);border:1px solid var(--line-strong);
+  box-shadow:0 2px 8px rgba(15,23,42,.08);
+}
+.pv-turtle-svg .gl{stroke:var(--paper-grid);stroke-width:1;fill:none}
+.pv-turtle-svg .ax{stroke:var(--paper-ax);stroke-width:1.4;fill:none}
+.pv-draw-path{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .12s linear}
+
+.pv-robot-grid{
+  display:grid;grid-template-columns:repeat(6,30px);grid-template-rows:repeat(5,30px);
+  gap:0;padding:0;border-radius:3px;
+  background:#ffffff;border:2px solid #1e293b;
+  box-shadow:0 2px 8px rgba(15,23,42,.08);
+  overflow:hidden;
+}
+:root[data-theme="dark"] .pv-robot-grid{border-color:#94a3b8}
+.rg-cell{
+  width:30px;height:30px;
+  background:#ffffff;position:relative;
+  border-right:1px solid #cbd3e1;border-bottom:1px solid #cbd3e1;
+  display:grid;place-items:center;transition:background-color .18s ease;
+}
+.rg-cell:nth-child(6n){border-right:0}
+.rg-cell:nth-child(n+25){border-bottom:0}
+.rg-cell.goal::before{
+  content:"";position:absolute;width:10px;height:10px;border-radius:2px;background:#0f9d58;
+}
+.rg-cell.painted{background:#e6f7ee}
+.rg-cell.painted::before{
+  content:"";position:absolute;width:26px;height:26px;border-radius:1px;background:#0f9d58;opacity:.95;
+}
+.rg-cell.wall-b{box-shadow:inset 0 -3px 0 #111827}
+.rg-cell.wall-r{box-shadow:inset -3px 0 0 #111827}
+.rg-bot{
+  position:relative;z-index:2;
+  width:28px;height:28px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='none' stroke='%232563eb' stroke-width='1.8' stroke-linecap='round'><path d='M16 5.5a6 6 0 0 1 8 0'/><path d='M13.5 2.5a10 10 0 0 1 13 0'/></g><circle cx='20' cy='24' r='14.5' fill='%23dbeafe' stroke='%231e3a8a' stroke-width='2.2'/><path d='M7.5 22.5c4-1.5 7-1.5 9.5 0M23 22.5c2.5-1.5 5.5-1.5 9.5 0' fill='none' stroke='%231e3a8a' stroke-width='1.6' stroke-linecap='round'/><circle cx='20' cy='20.5' r='3' fill='%232563eb' stroke='%231e3a8a' stroke-width='1.4'/><circle cx='20' cy='20.5' r='1' fill='%23ffffff'/><rect x='16.5' y='27' width='7' height='6.5' rx='3.2' fill='%23eff6ff' stroke='%231e3a8a' stroke-width='1.5'/><circle cx='20' cy='30.2' r='1.4' fill='%232563eb'/></svg>") center/contain no-repeat;
+}
+
+.pv-console{
+  width:100%;max-width:340px;border-radius:11px;overflow:hidden;
+  background:#141b29;color:#e8eefc;
+  font-family:var(--mono);font-size:13px;line-height:1.58;
+  box-shadow:0 4px 14px rgba(15,23,42,.18);
+}
+.pv-con-top{
+  padding:7px 12px;background:#0f172a;color:#94a3b8;
+  font-size:11.5px;display:flex;justify-content:space-between;
+}
+.pv-con-body{padding:12px 14px;min-height:126px;white-space:pre-wrap}
+.pv-con-body .ok{color:#86efac}
+.pv-con-body .dim{color:#94a3b8}
+.pv-con-body .num{color:#fcd34d}
+
+.pv-str-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.pv-str-row{display:flex;gap:6px;flex-wrap:nowrap}
+.pv-ch{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  transition:transform .16s ease;
+}
+.pv-ch-box{
+  width:40px;height:44px;display:grid;place-items:center;border-radius:9px;
+  background:var(--paper);color:#172033;border:1px solid var(--line-strong);
+  font-family:var(--mono);font-size:18px;font-weight:700;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .16s ease;
+}
+.pv-ch.hit .pv-ch-box{background:#c2410c;color:#ffffff;border-color:#9a3412;transform:translateY(-3px)}
+.pv-ch small{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--muted)}
+.pv-str-out{
+  font-family:var(--mono);font-size:14px;font-weight:700;color:var(--text);
+  padding:6px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line);
+}
+
+.pv-arr-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.pv-bars{
+  display:flex;align-items:flex-end;justify-content:center;gap:10px;
+  height:142px;padding:12px 16px 0;
+}
+.pv-bar-item{display:flex;flex-direction:column;align-items:center;gap:5px;width:36px}
+.pv-bar-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.pv-bar{
+  width:100%;border-radius:7px 7px 3px 3px;
+  background:color-mix(in srgb,#0891b2 28%,var(--surface));
+  border:1px solid color-mix(in srgb,#0891b2 48%,var(--line));
+  transition:height .25s cubic-bezier(.16,1,.3,1),background-color .16s ease,border-color .16s ease;
+}
+.pv-bar-item.scan .pv-bar{background:#f59e0b;border-color:#d97706}
+.pv-bar-item.best .pv-bar{background:#0891b2;border-color:#0e7490}
+.pv-bar-idx{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted)}
+.pv-arr-note{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text)}
+
+.pv-info{
+  height:76px;flex:none;
+  padding:12px 14px;border-radius:10px;
+  background:var(--surface-soft);
+  border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+}
+.pv-info-title{font-size:13.5px;font-weight:800;color:var(--text);line-height:1.3}
+.pv-info-desc{margin:0;font-size:13px;line-height:1.42;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pv-info.is-entering .pv-info-title,.pv-info.is-entering .pv-info-desc{
+  animation:textMorphIn .32s cubic-bezier(.22,1,.36,1);
+}
+@keyframes textMorphIn{
+  from{opacity:.25;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.pv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;flex:none}
+.pv-foot .btn.is-idle{
+  background:var(--surface-soft);color:var(--muted);
+  border-color:var(--line-strong);pointer-events:none;
+}
+.pv-foot .btn-ghost.is-hidden{visibility:hidden;pointer-events:none}
+
+/* ---------- быстрый визуальный обзор всех 5 курсов ---------- */
+.visual-strip{
+  margin-top:46px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+}
+.strip-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;
+  margin-bottom:16px;
+}
+.strip-head h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.strip-head p{margin:0;font-size:14px;color:var(--muted)}
+.thumbs{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:14px;
+}
+.thumb{
+  --c:#2563eb;
+  display:flex;flex-direction:column;gap:10px;
+  text-decoration:none;color:var(--text);
+  padding:12px;border-radius:14px;
+  background:color-mix(in srgb,var(--c) 8%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--c) 28%,var(--line));
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+  transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.thumb:hover{
+  background:color-mix(in srgb,var(--c) 14%,var(--surface));
+  border-color:color-mix(in srgb,var(--c) 60%,var(--line));
+  box-shadow:0 8px 22px color-mix(in srgb,var(--c) 18%,transparent);
+  transform:translateY(-3px) scale(1.015);
+}
+.thumb-pic{
+  height:92px;border-radius:9px;overflow:hidden;
+  display:grid;place-items:center;
+  background:var(--surface-soft);border:1px solid color-mix(in srgb,var(--c) 22%,var(--line));
+}
+.thumb-pic > svg,.thumb-pic > div{transition:transform .34s cubic-bezier(.22,1,.36,1)}
+.thumb:not(.is-wip):hover .thumb-pic > svg,.thumb:not(.is-wip):hover .thumb-pic > div{transform:scale(1.06)}
+.thumb-meta{display:flex;flex-direction:column;gap:1px;padding:0 2px}
+.thumb-meta b{font-size:14.5px;font-weight:800;color:var(--text)}
+.thumb-meta span{font-size:12px;font-weight:700;color:var(--c);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.thumb.is-wip{cursor:default}
+.thumb.is-wip:hover{transform:none;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.thumb.is-wip .thumb-meta span{color:var(--muted)}
+
+/* ---------- 3 шага обучения (без рамочных иконок) ---------- */
+.how-row{
+  margin-top:42px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px 36px;
+}
+.how-step{display:flex;flex-direction:column;gap:6px}
+.how-step .idx{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.how-step h3{font-size:16px;font-weight:800;color:var(--text);letter-spacing:-.015em}
+.how-step p{margin:0;font-size:14px;color:var(--muted);line-height:1.55;max-width:34ch}
+
+/* ---------- подвал ---------- */
+footer{
+  margin-top:42px;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;
+  color:var(--muted);font-size:13.5px;font-weight:600;
+}
+footer strong{color:var(--text);font-weight:800}
+
+/* ---------- оверлей перехода ---------- */
+.ov{
+  position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease;
+}
+.ov.show{opacity:1;visibility:visible}
+.ov-box{text-align:center;transform:scale(.96);transition:transform .25s ease;padding:0 20px}
+.ov.show .ov-box{transform:scale(1)}
+.ov .robot{width:96px;height:112px;margin:0 auto;animation:ovJump .45s ease-in-out infinite alternate}
+@keyframes ovJump{to{transform:translateY(-10px)}}
+.ov-name{font-size:20px;font-weight:800;margin:14px 0 16px;color:var(--text)}
+.ov-bar{width:min(280px,72vw);height:6px;margin:0 auto 12px;border-radius:999px;background:var(--line);overflow:hidden}
+.ov-bar span{display:block;height:100%;width:0;border-radius:inherit;background:var(--accent);transition:width .08s linear}
+.ov-status{color:var(--muted);font-weight:600;font-size:14px}
+
+/* ---------- адаптив ---------- */
+@media (max-width:960px){
+  .hero-top{flex-direction:column;align-items:flex-start;gap:16px}
+  .intro-bip{width:100%;max-width:380px;min-width:0}
+  .courses-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .course-list{height:auto}
+  .course-list li{flex:none}
+  .crow{height:auto}
+  .course-list.has-active .crow:not(.is-active){opacity:1;transform:none}
+  .crow.is-active{transform:translateY(-1px)}
+  .stage-col,.preview-card{height:auto}
+  .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .top-nav{display:none}
+  .how-row{grid-template-columns:minmax(0,1fr);gap:18px}
+  .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  main{padding:14px 16px 36px}
+  .top{gap:10px}
+  .crow{grid-template-columns:56px minmax(0,1fr) auto;padding:0;gap:0}
+  .crow-num{padding:10px 4px 10px 7px}
+  .crow-num strong{font-size:18px}
+  .crow-body{padding:10px 12px}
+  .crow-go{padding:0 12px 0 2px}
+  .crow-topics{white-space:normal}
+  .pv-head{flex-wrap:wrap;gap:4px 8px}
+  .pv-str-row{flex-wrap:wrap;justify-content:center}
+  .pv-ch-box{width:30px;height:34px;font-size:14px}
+  .preview-card{padding:16px}
+}
+@media (max-width:380px){
+  .home-btn{padding:0 10px}.home-btn span{display:none}
+  .thumbs{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .robot,.robot *,.pv-idle-ring,.pv-idle-ring-inner,.caret,.ov,.ov *{animation:none!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="bg-layer" data-k="6" aria-hidden="true"></div>
+<div class="bg-layer" data-k="7" aria-hidden="true"></div>
+<div class="bg-layer" data-k="8" aria-hidden="true"></div>
+<div class="bg-layer" data-k="9" aria-hidden="true"></div>
+<div class="bg-layer" data-k="10" aria-hidden="true"></div>
+<main>
+  <header class="top">
+    <a class="brand" href="index.html">
+      <span class="brand-dot" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="8" width="14" height="10" rx="3"/>
+          <circle class="eye-dot" cx="9.5" cy="12.5" r="1.3"/>
+          <circle class="eye-dot" cx="14.5" cy="12.5" r="1.3"/>
+          <path d="M12 8V4M12 4a1.4 1.4 0 1 0 .01 0"/>
+        </svg>
+      </span>
+      <span>Школа Бипа</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Разделы">
+      <a href="#courses">Курсы</a>
+      <a href="#gallery">Что внутри</a>
+      <a href="#how">Как устроено</a>
+    </nav>
+
+    <div class="top-actions">
+      <a class="home-btn" href="../index.html" data-home title="Вернуться на главную">
+        <svg class="arr" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h4.5v-5.5h4V20h4.5V10"/></svg>
+        <span>На главную</span>
+      </a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Переключить тему" title="Светлая / тёмная тема">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-top">
+    <div class="hero-copy">
+      <h1>Учим Python по шагам с Бипом</h1>
+      <p class="intro-lead">
+        Короткая теория, наглядный пример и задачи с моментальной проверкой кода прямо в браузере — от первых линий черепахи до работы с массивами.
+      </p>
+    </div>
+    <div class="intro-bip">
+      <div class="robot" id="heroRobot" aria-hidden="true"></div>
+      <div class="intro-say">
+        <strong>Привет, я Бип</strong>
+        <span><span id="say"></span><span class="caret" aria-hidden="true"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="courses">
+    <div class="catalog-lab">
+      <span>Выбери свой класс</span>
+      <span>5 курсов · 6–10 кл.</span>
+    </div>
+    <div class="courses-grid">
+      <ul class="course-list" id="courseList">
+        <li>
+          <a class="crow" href="6.html" data-k="6" data-name="Бип учит черепаху — 6 класс">
+            <span class="crow-num"><strong>6</strong><small>класс</small></span>
+            <span class="crow-body">
+              <span class="crow-title-line"><b>Черепаха</b><span>turtle</span></span>
+              <span class="crow-topics">линии и углы · координаты · фигуры · заливка · def</span>
+            </span>
+            <span class="crow-go"><span class="crow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+        </li>
+        <li>
+          <a class="crow" href="7.html" data-k="7" data-name="Бип учит робота — 7 класс">
+            <span class="crow-num"><strong>7</strong><small>класс</small></span>
+            <span class="crow-body">
+              <span class="crow-title-line"><b>Робот</b><span>robot</span></span>
+              <span class="crow-topics">движение · цикл for · while · условие if · стены</span>
+            </span>
+            <span class="crow-go"><span class="crow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+        </li>
+        <li>
+          <a class="crow" href="8.html" data-k="8" data-name="Бип учит Python — 8 класс">
+            <span class="crow-num"><strong>8</strong><small>класс</small></span>
+            <span class="crow-body">
+              <span class="crow-title-line"><b>Основы Python</b><span>python</span></span>
+              <span class="crow-topics">print и input · int и float · формулы · if · циклы</span>
+            </span>
+            <span class="crow-go"><span class="crow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+        </li>
+        <li>
+          <a class="crow is-wip" role="link" aria-disabled="true" tabindex="0" data-k="9">
+            <span class="crow-num"><strong>9</strong><small>класс</small></span>
+            <span class="crow-body">
+              <span class="crow-title-line"><b>Строки</b><span>str</span></span>
+              <span class="crow-topics">индексы · срезы · методы · перебор букв · split/join</span>
+            </span>
+            <span class="crow-go"><span class="crow-status">В разработке</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="crow is-wip" role="link" aria-disabled="true" tabindex="0" data-k="10">
+            <span class="crow-num"><strong>10</strong><small>класс</small></span>
+            <span class="crow-body">
+              <span class="crow-title-line"><b>Массивы</b><span>list</span></span>
+              <span class="crow-topics">списки · ввод/вывод · суммы · поиск · минимум и максимум</span>
+            </span>
+            <span class="crow-go"><span class="crow-status">В разработке</span></span>
+          </a>
+        </li>
+      </ul>
+
+      <aside class="stage-col" aria-label="Живой пример курса">
+        <div class="preview-card" id="previewCard">
+          <div class="pv-head">
+            <div class="pv-title-wrap">
+              <span class="pv-morph-badge" id="pvMorphBadge" aria-hidden="true">••</span>
+              <div class="pv-title" id="pvTitle">Предпросмотр курса</div>
+            </div>
+            <span class="pv-sub" id="pvSub">ожидание</span>
+          </div>
+          <div class="pv-viewport">
+            <span class="pv-morph-orb" aria-hidden="true"></span>
+            <div class="pv-scene" id="pvViewport"></div>
+          </div>
+          <div class="pv-info" id="pvInfo">
+            <div class="pv-info-title" id="pvInfoTitle">Выбери класс слева</div>
+            <p class="pv-info-desc" id="pvInfoDesc">Наведи курсор на любой класс слева — фон, карточка и сцена плавно переключатся.</p>
+          </div>
+          <div class="pv-foot">
+            <button class="btn-ghost is-hidden" id="pvReplay" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4.5V9h-4.5"/></svg>
+              <span>Повторить</span>
+            </button>
+            <a class="btn is-idle" id="pvOpen" href="#courses" tabindex="-1">
+              <span id="pvOpenLab">Выбери класс</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="visual-strip" id="gallery">
+    <div class="strip-head">
+      <h2>Что внутри каждого курса</h2>
+      <p>Нажми на любую карточку, чтобы сразу открыть уроки нужного класса.</p>
+    </div>
+    <div class="thumbs">
+      <a class="thumb" data-k="6" href="6.html" data-name="Бип учит черепаху — 6 класс">
+        <div class="thumb-pic" style="background:#edf1f6">
+          <svg width="110" height="72" viewBox="0 0 110 72" aria-hidden="true">
+            <path d="M18 0V72M36 0V72M54 0V72M72 0V72M90 0V72M0 18H110M0 36H110M0 54H110" stroke="#d2d9e5" stroke-width="1"/>
+            <polygon points="36,54 72,54 72,22 36,22" fill="#ffedd5" stroke="#ff7a1a" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="36,22 54,8 72,22" fill="#fee2e2" stroke="#e03a3a" stroke-width="2"/>
+            <circle cx="72" cy="22" r="5" fill="#1f9d55" stroke="#0e6b38" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="thumb-meta"><b>Черепаха</b><span>6 класс · turtle</span></div>
+      </a>
+
+      <a class="thumb" data-k="7" href="7.html" data-name="Бип учит робота — 7 класс">
+        <div class="thumb-pic" style="background:#e5ebf4">
+          <svg width="112" height="72" viewBox="0 0 112 72" aria-hidden="true">
+            <g fill="#f2f4f8" stroke="#c3cddc" stroke-width="1">
+              <rect x="8" y="8" width="24" height="24" rx="3"/>
+              <rect x="32" y="8" width="24" height="24" rx="3" fill="#93c5fd"/>
+              <rect x="56" y="8" width="24" height="24" rx="3" fill="#93c5fd"/>
+              <rect x="80" y="8" width="24" height="24" rx="3" fill="#93c5fd"/>
+              <rect x="8" y="32" width="24" height="24" rx="3"/>
+              <rect x="32" y="32" width="24" height="24" rx="3"/>
+              <rect x="56" y="32" width="24" height="24" rx="3"/>
+              <rect x="80" y="32" width="24" height="24" rx="3"/>
+            </g>
+            <line x1="32" y1="32" x2="104" y2="32" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="85" y="13" width="14" height="14" rx="4" fill="#2563eb"/>
+            <circle cx="92" cy="20" r="2.5" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="thumb-meta"><b>Робот</b><span>7 класс · robot</span></div>
+      </a>
+
+      <a class="thumb" data-k="8" href="8.html" data-name="Бип учит Python — 8 класс">
+        <div class="thumb-pic" style="background:#141b29;border-color:#273247">
+          <div style="font-family:var(--mono);font-size:11.5px;line-height:1.55;color:#e8eefc;text-align:left;width:100%;padding:0 12px">
+            <span style="color:#93c5fd">x</span> = <span style="color:#fcd34d">12</span><br>
+            <span style="color:#93c5fd">if</span> x &gt; <span style="color:#fcd34d">10</span>:<br>
+            &nbsp;&nbsp;<span style="color:#86efac">print</span>(<span style="color:#fda4af">"Да!"</span>)
+          </div>
+        </div>
+        <div class="thumb-meta"><b>Основы Python</b><span>8 класс · python</span></div>
+      </a>
+
+      <a class="thumb is-wip" data-k="9" role="link" aria-disabled="true" tabindex="0">
+        <div class="thumb-pic" style="background:#f3eae0;border-color:#e8cba8">
+          <div style="display:flex;gap:3px;font-family:var(--mono);font-weight:700;font-size:13px">
+            <span style="width:21px;height:26px;display:grid;place-items:center;border-radius:5px;background:#faf5ef;border:1px solid #e5b27c;color:#9a3412">К</span>
+            <span style="width:21px;height:26px;display:grid;place-items:center;border-radius:5px;background:#c2410c;color:#fff">О</span>
+            <span style="width:21px;height:26px;display:grid;place-items:center;border-radius:5px;background:#c2410c;color:#fff">Т</span>
+            <span style="width:21px;height:26px;display:grid;place-items:center;border-radius:5px;background:#faf5ef;border:1px solid #e5b27c;color:#9a3412">Ы</span>
+          </div>
+        </div>
+        <div class="thumb-meta"><b>Строки</b><span>9 класс · в разработке</span></div>
+      </a>
+
+      <a class="thumb is-wip" data-k="10" role="link" aria-disabled="true" tabindex="0">
+        <div class="thumb-pic" style="background:#e1eff2;border-color:#a5d8e2">
+          <div style="display:flex;align-items:flex-end;gap:6px;height:52px">
+            <span style="width:12px;height:20px;border-radius:3px;background:#67e8f9"></span>
+            <span style="width:12px;height:36px;border-radius:3px;background:#22d3ee"></span>
+            <span style="width:12px;height:14px;border-radius:3px;background:#67e8f9"></span>
+            <span style="width:12px;height:48px;border-radius:3px;background:#0891b2"></span>
+            <span style="width:12px;height:28px;border-radius:3px;background:#22d3ee"></span>
+          </div>
+        </div>
+        <div class="thumb-meta"><b>Массивы</b><span>10 класс · в разработке</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="how-row" id="how">
+    <div class="how-step">
+      <span class="idx">01</span>
+      <h3>Примеры по шагам</h3>
+      <p>В каждом уроке сначала короткое объяснение и наглядный пример — его можно листать вперёд и назад по одной строке.</p>
+    </div>
+    <div class="how-step">
+      <span class="idx">02</span>
+      <h3>Запуск и проверка сразу</h3>
+      <p>Пиши код прямо на странице и жми «Запустить» или F9. Бип сразу покажет, совпал ли результат с образцом.</p>
+    </div>
+    <div class="how-step">
+      <span class="idx">03</span>
+      <h3>Понятные подсказки</h3>
+      <p>Если застрял — подсказки открываются постепенно: сначала идея, потом скелет кода, а затем первые строки решения.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>Школа робота Бипа</strong> · интерактивный Python для 6–10 классов</span>
+    <span>F9 — запуск программы внутри уроков</span>
+  </footer>
+</main>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="ov-box">
+    <div class="robot" id="ovRobot" aria-hidden="true"></div>
+    <div class="ov-name" id="ovName">—</div>
+    <div class="ov-bar"><span id="ovFill"></span></div>
+    <div class="ov-status" id="ovStatus">Бип подключается…</div>
+  </div>
+</div>
+
+<script>
+const ROBOT = `<svg viewBox="0 0 120 140" aria-hidden="true">
+  <line x1="60" y1="8" x2="60" y2="26" stroke="#8a93b8" stroke-width="4"/><circle class="ball" cx="60" cy="8" r="7"/>
+  <g class="armL"><rect x="6" y="84" width="14" height="38" rx="7" fill="#8a93b8"/></g>
+  <g class="armR"><rect x="100" y="84" width="14" height="38" rx="7" fill="#8a93b8"/></g>
+  <rect x="26" y="80" width="68" height="50" rx="12" fill="#c9d0ee"/><rect x="44" y="94" width="32" height="20" rx="6" fill="#2563eb"/>
+  <rect x="18" y="24" width="84" height="60" rx="18" fill="#dfe4f7" stroke="#8a93b8" stroke-width="3"/>
+  <rect x="28" y="36" width="64" height="36" rx="12" fill="#172033"/>
+  <circle class="eye" cx="46" cy="52" r="8"/><circle class="eye" cx="74" cy="52" r="8"/>
+  <path class="brow" d="M36 38 L54 46 M84 38 L66 46" stroke="#ff5c5c" stroke-width="4" stroke-linecap="round"/>
+  <rect class="face-n" x="50" y="62" width="20" height="3" rx="1.5" fill="#5ee0ff"/>
+  <path class="face-s" d="M48 62 Q60 74 72 62" stroke="#42d392" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path class="face-a" d="M48 68 Q60 58 72 68" stroke="#ff5c5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g class="steam"><circle cx="16" cy="30" r="7"/><circle cx="104" cy="30" r="7"/><circle cx="24" cy="14" r="5"/><circle cx="96" cy="14" r="5"/></g>
+</svg>`;
+document.getElementById("heroRobot").innerHTML = ROBOT;
+document.getElementById("ovRobot").innerHTML = ROBOT;
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- речь Бипа ---------- */
+const PHRASES = [
+  "Наведи на класс — покажу пример!",
+  "Черепаха, робот или сразу Python?",
+  "Запустим код прямо в браузере.",
+  "Не бойся ошибаться — я подскажу!"
+];
+const sayEl = document.getElementById("say");
+if (reduceMotion) {
+  sayEl.textContent = PHRASES[0];
+} else {
+  let pi = 0, ci = 0, deleting = false;
+  (function type() {
+    const phrase = PHRASES[pi];
+    sayEl.textContent = phrase.slice(0, ci);
+    let delay = deleting ? 26 : 52;
+    if (!deleting && ci === phrase.length) { delay = 2200; deleting = true; }
+    else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % PHRASES.length; delay = 360; }
+    else ci += deleting ? -1 : 1;
+    setTimeout(type, delay);
+  })();
+}
+
+/* ---------- предпросмотры курсов: мгновенное переключение + старт анимации через 0.5с ---------- */
+const PLAY_DELAY = 500;
+let pvTimer = null, leaveTimer = null, playTimer = null;
+let currentKey = null;
+const bgLayers = [...document.querySelectorAll(".bg-layer")];
+const pvCard = document.getElementById("previewCard");
+const pvMorphBadge = document.getElementById("pvMorphBadge");
+const pvTitle = document.getElementById("pvTitle");
+const pvSub = document.getElementById("pvSub");
+const pvViewport = document.getElementById("pvViewport");
+const pvInfo = document.getElementById("pvInfo");
+const pvInfoTitle = document.getElementById("pvInfoTitle");
+const pvInfoDesc = document.getElementById("pvInfoDesc");
+const pvReplay = document.getElementById("pvReplay");
+const pvOpen = document.getElementById("pvOpen");
+const pvOpenLab = document.getElementById("pvOpenLab");
+const courseList = document.getElementById("courseList");
+
+const DEMOS = {
+  "6": {
+    title: "6 класс · Черепаха",
+    sub: "turtle · рисование",
+    href: "6.html",
+    name: "Бип учит черепаху — 6 класс",
+    btn: "Открыть 6 класс",
+    infoTitle: "Рисуем по координатам",
+    infoDesc: "Линии, повороты, цветные фигуры, заливка и свои функции для сложных рисунков.",
+    play(delay = 0) {
+      const grid = Array.from({ length: 5 }, (_, i) => {
+        const p = 35 + i * 36;
+        return `<path d="M${p} 10V204M10 ${p}H204" class="${i === 2 ? "ax" : "gl"}"/>`;
+      }).join("");
+      pvViewport.innerHTML = `<svg class="pv-turtle-svg" viewBox="0 0 214 214" aria-label="Холст черепахи">
+        ${grid}
+        <polygon points="55,160 155,160 155,60 55,60" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-dasharray="6 5" opacity=".55"/>
+        <g id="tSegs"></g>
+        <g id="tBot" transform="translate(55 160) rotate(0)"><ellipse rx="9" ry="7.5" fill="#1f9d55" stroke="#0e6b38" stroke-width="1.8"/><circle cx="11" r="4" fill="#35c46e" stroke="#0e6b38" stroke-width="1.4"/></g>
+      </svg>`;
+      const segs = pvViewport.querySelector("#tSegs");
+      const bot = pvViewport.querySelector("#tBot");
+      const frames = [
+        { x: 55, y: 160, a: 0, seg: null },
+        { x: 155, y: 160, a: 0, seg: [55, 160, 155, 160] },
+        { x: 155, y: 160, a: -90, seg: null },
+        { x: 155, y: 60, a: -90, seg: [155, 160, 155, 60] },
+        { x: 155, y: 60, a: -180, seg: null },
+        { x: 55, y: 60, a: -180, seg: [155, 60, 55, 60] },
+        { x: 55, y: 60, a: -270, seg: null },
+        { x: 55, y: 160, a: -270, seg: [55, 60, 55, 160] }
+      ];
+      let k = 0;
+      const tick = () => {
+        if (currentKey !== "6") return;
+        const f = frames[k];
+        if (f.seg) {
+          segs.insertAdjacentHTML("beforeend", `<line x1="${f.seg[0]}" y1="${f.seg[1]}" x2="${f.seg[2]}" y2="${f.seg[3]}" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round"/>`);
+        }
+        bot.setAttribute("transform", `translate(${f.x} ${f.y}) rotate(${f.a})`);
+        k++;
+        if (k < frames.length) pvTimer = setTimeout(tick, reduceMotion ? 40 : 420);
+        else pvTimer = setTimeout(() => { if (currentKey === "6") { segs.innerHTML = ""; k = 0; tick(); } }, 2200);
+      };
+      if (delay > 0) playTimer = setTimeout(tick, delay);
+      else tick();
+    }
+  },
+  "7": {
+    title: "7 класс · Робот",
+    sub: "robot · циклы и стены",
+    href: "7.html",
+    name: "Бип учит робота — 7 класс",
+    btn: "Открыть 7 класс",
+    infoTitle: "Управляем роботом на поле",
+    infoDesc: "Шаги, закрашивание клеток, обход стен и проверка условий с циклами.",
+    play(delay = 0) {
+      const cols = 6, rows = 5;
+      const html = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const wallB = r === 2 && c >= 0 && c <= 4 ? " wall-b" : "";
+          const goal = r === 2 && c >= 0 && c <= 4 ? " goal" : "";
+          html.push(`<div class="rg-cell${wallB}${goal}" data-r="${r}" data-c="${c}"></div>`);
+        }
+      }
+      pvViewport.innerHTML = `<div class="pv-robot-grid" aria-label="Поле робота">${html.join("")}</div>`;
+      const cells = [...pvViewport.querySelectorAll(".rg-cell")];
+      const at = (r, c) => cells[r * cols + c];
+      let c = 0, step = 0;
+      const paintCell = col => {
+        at(2, col).classList.add("painted");
+      };
+      const putBot = col => {
+        pvViewport.querySelectorAll(".rg-bot").forEach(x => x.remove());
+        at(2, col).insertAdjacentHTML("beforeend", '<span class="rg-bot" aria-hidden="true"></span>');
+      };
+      putBot(0);
+      const tick = () => {
+        if (currentKey !== "7") return;
+        if (c < 4) {
+          if (step === 0) { step = 1; }
+          else if (step === 1) { paintCell(c); step = 2; }
+          else { c++; putBot(c); step = 0; }
+          pvTimer = setTimeout(tick, reduceMotion ? 40 : 420);
+        } else {
+          paintCell(4);
+          pvTimer = setTimeout(() => {
+            if (currentKey !== "7") return;
+            cells.forEach(x => x.classList.remove("painted"));
+            c = 0; step = 0; putBot(0); tick();
+          }, 2200);
+        }
+      };
+      if (delay > 0) playTimer = setTimeout(tick, delay);
+      else tick();
+    }
+  },
+  "8": {
+    title: "8 класс · Основы Python",
+    sub: "python · вывод и циклы",
+    href: "8.html",
+    name: "Бип учит Python — 8 класс",
+    btn: "Открыть 8 класс",
+    infoTitle: "Первые настоящие программы",
+    infoDesc: "Ввод чисел, формулы, условия if и циклы с наглядным выводом результата.",
+    play(delay = 0) {
+      pvViewport.innerHTML = `<div class="pv-console"><div class="pv-con-top"><span>вывод</span><span>python</span></div><div class="pv-con-body" id="p8Out"><span class="dim">Считаем сумму от 1 до 4…</span>\n</div></div>`;
+      const out = pvViewport.querySelector("#p8Out");
+      let i = 1, s = 0, phase = 1;
+      const tick = () => {
+        if (currentKey !== "8") return;
+        if (phase === 0) {
+          out.innerHTML = '<span class="dim">Считаем сумму от 1 до 4…</span>\n';
+          phase = 1;
+          pvTimer = setTimeout(tick, reduceMotion ? 40 : 520);
+        } else if (i <= 4) {
+          s += i;
+          out.innerHTML += `<span class="num">${i}</span> → <span class="num">${s}</span>\n`;
+          i++;
+          pvTimer = setTimeout(tick, reduceMotion ? 40 : 620);
+        } else {
+          out.innerHTML += `<span class="ok">Сумма: ${s}</span>`;
+          pvTimer = setTimeout(() => { if (currentKey === "8") { i = 1; s = 0; phase = 0; tick(); } }, 2400);
+        }
+      };
+      if (delay > 0) playTimer = setTimeout(tick, delay);
+      else { phase = 0; tick(); }
+    }
+  },
+  "9": {
+    title: "9 класс · Строки",
+    sub: "str · в разработке",
+    wip: true,
+    btn: "В разработке",
+    infoTitle: "В разработке · работа со строками",
+    infoDesc: "Здесь будут индексы символов, срезы, методы строк, перебор букв и split/join.",
+    play(delay = 0) {
+      const word = "ПРИВЕТ";
+      pvViewport.innerHTML = `<div class="pv-str-wrap">
+        <div class="pv-str-row">${word.split("").map((ch, i) => `<div class="pv-ch" data-i="${i}"><span class="pv-ch-box">${ch}</span><small>${i}</small></div>`).join("")}</div>
+        <div class="pv-str-out" id="p9Out">s = "ПРИВЕТ"</div>
+      </div>`;
+      const boxes = [...pvViewport.querySelectorAll(".pv-ch")];
+      const out = pvViewport.querySelector("#p9Out");
+      const seq = [
+        { a: -1, b: -1, text: 's = "ПРИВЕТ"' },
+        { a: 0, b: 3, text: 's[0:3] → "ПРИ"' },
+        { a: 3, b: 6, text: 's[3:6] → "ВЕТ"' },
+        { a: 1, b: 5, text: 's[1:5] → "РИВЕ"' }
+      ];
+      let k = delay > 0 ? 1 : 0;
+      const tick = () => {
+        if (currentKey !== "9") return;
+        const it = seq[k];
+        boxes.forEach((b, idx) => b.classList.toggle("hit", idx >= it.a && idx < it.b));
+        out.textContent = it.text;
+        k = (k + 1) % seq.length;
+        pvTimer = setTimeout(tick, reduceMotion ? 40 : 1300);
+      };
+      if (delay > 0) playTimer = setTimeout(tick, delay);
+      else tick();
+    }
+  },
+  "10": {
+    title: "10 класс · Массивы",
+    sub: "list · в разработке",
+    wip: true,
+    btn: "В разработке",
+    infoTitle: "В разработке · алгоритмы на списках",
+    infoDesc: "Здесь будут заполнение массивов, подсчёт сумм, поиск элементов, минимума и максимума.",
+    play(delay = 0) {
+      const a = [4, 7, 2, 9, 5];
+      pvViewport.innerHTML = `<div class="pv-arr-wrap">
+        <div class="pv-bars">${a.map((v, i) => `<div class="pv-bar-item" data-i="${i}"><span class="pv-bar-val">${v}</span><span class="pv-bar" style="height:${v * 11}px"></span><span class="pv-bar-idx">[${i}]</span></div>`).join("")}</div>
+        <div class="pv-arr-note" id="p10Note">m = 4</div>
+      </div>`;
+      const items = [...pvViewport.querySelectorAll(".pv-bar-item")];
+      const note = pvViewport.querySelector("#p10Note");
+      let i = 0, bestIdx = 0;
+      const tick = () => {
+        if (currentKey !== "10") return;
+        if (i < a.length) {
+          if (a[i] > a[bestIdx]) bestIdx = i;
+          items.forEach((el, idx) => {
+            el.classList.toggle("scan", idx === i && idx !== bestIdx);
+            el.classList.toggle("best", idx === bestIdx);
+          });
+          note.textContent = `Проверяем ${a[i]} · максимум ${a[bestIdx]}`;
+          i++;
+          pvTimer = setTimeout(tick, reduceMotion ? 40 : 700);
+        } else {
+          items.forEach((el, idx) => {
+            el.classList.remove("scan");
+            el.classList.toggle("best", idx === bestIdx);
+          });
+          note.textContent = `Максимум найден: ${a[bestIdx]}`;
+          pvTimer = setTimeout(() => { if (currentKey === "10") { i = 0; bestIdx = 0; tick(); } }, 2200);
+        }
+      };
+      if (delay > 0) playTimer = setTimeout(tick, delay);
+      else tick();
+    }
+  }
+};
+
+const rows = [...document.querySelectorAll(".crow")];
+
+function animateMorphEnter(el) {
+  if (reduceMotion) return;
+  el.classList.remove("is-entering");
+  void el.offsetWidth;
+  el.classList.add("is-entering");
+}
+
+function renderIdleViewport(hintText) {
+  pvViewport.innerHTML = `<div class="pv-idle">
+    <div class="pv-idle-stage" aria-hidden="true">
+      <span class="pv-idle-ring"></span>
+      <span class="pv-idle-ring-inner"></span>
+      <div class="robot pv-idle-bot">${ROBOT}</div>
+    </div>
+    <div class="pv-idle-hint" id="pvIdleHint">${hintText}</div>
+  </div>`;
+  animateMorphEnter(pvViewport);
+}
+
+function setBgLayer(k) {
+  bgLayers.forEach(l => l.classList.toggle("is-active", l.dataset.k === k));
+}
+
+function showIdle() {
+  clearTimeout(pvTimer);
+  clearTimeout(playTimer);
+  clearTimeout(leaveTimer);
+  currentKey = null;
+  courseList.classList.remove("has-active");
+  rows.forEach(r => r.classList.remove("is-active"));
+  setBgLayer(null);
+  pvCard.removeAttribute("data-k");
+  pvCard.classList.remove("swap");
+  pvMorphBadge.textContent = "••";
+  pvTitle.textContent = "Предпросмотр курса";
+  pvSub.textContent = "ожидание";
+  renderIdleViewport("Наведи на любой класс слева");
+  pvInfoTitle.textContent = "Выбери класс слева";
+  pvInfoDesc.textContent = "Наведи курсор на любой класс слева — фон, карточка и сцена плавно переключатся.";
+  animateMorphEnter(pvInfo);
+  pvReplay.classList.add("is-hidden");
+  pvOpen.classList.add("is-idle");
+  pvOpen.setAttribute("href", "#courses");
+  pvOpen.setAttribute("tabindex", "-1");
+  pvOpen.removeAttribute("data-name");
+  pvOpen.removeAttribute("aria-disabled");
+  pvOpenLab.textContent = "Выбери класс";
+}
+
+function activateCourse(k) {
+  const d = DEMOS[k];
+  if (!d) return;
+  clearTimeout(leaveTimer);
+  if (currentKey === k) return;
+  clearTimeout(pvTimer);
+  clearTimeout(playTimer);
+  currentKey = k;
+
+  courseList.classList.add("has-active");
+  rows.forEach(r => r.classList.toggle("is-active", r.dataset.k === k));
+  setBgLayer(k);
+
+  pvCard.dataset.k = k;
+  pvMorphBadge.textContent = k.padStart(2, "0");
+  pvMorphBadge.classList.remove("is-pop");
+  void pvMorphBadge.offsetWidth;
+  pvMorphBadge.classList.add("is-pop");
+
+  pvTitle.textContent = d.title;
+  pvSub.textContent = d.sub;
+  pvInfoTitle.textContent = d.infoTitle;
+  pvInfoDesc.textContent = d.infoDesc;
+  animateMorphEnter(pvInfo);
+  pvOpenLab.textContent = d.btn;
+  pvReplay.classList.remove("is-hidden");
+
+  if (d.wip) {
+    pvOpen.classList.add("is-idle");
+    pvOpen.removeAttribute("href");
+    pvOpen.removeAttribute("data-name");
+    pvOpen.setAttribute("aria-disabled", "true");
+    pvOpen.setAttribute("tabindex", "-1");
+  } else {
+    pvOpen.classList.remove("is-idle");
+    pvOpen.setAttribute("href", d.href);
+    pvOpen.dataset.name = d.name;
+    pvOpen.removeAttribute("aria-disabled");
+    pvOpen.removeAttribute("tabindex");
+  }
+
+  d.play(reduceMotion ? 0 : PLAY_DELAY);
+  animateMorphEnter(pvViewport);
+}
+
+function scheduleIdle() {
+  clearTimeout(leaveTimer);
+  if (currentKey !== null) {
+    leaveTimer = setTimeout(showIdle, 160);
+  }
+}
+
+rows.forEach(r => {
+  r.addEventListener("mouseenter", () => activateCourse(r.dataset.k));
+  r.addEventListener("focus", () => activateCourse(r.dataset.k));
+});
+
+courseList.addEventListener("mouseleave", scheduleIdle);
+pvCard.addEventListener("mouseenter", () => clearTimeout(leaveTimer));
+pvCard.addEventListener("mouseleave", scheduleIdle);
+
+document.getElementById("courses").addEventListener("focusout", e => {
+  const next = e.relatedTarget;
+  if (!next || (!courseList.contains(next) && !pvCard.contains(next))) {
+    scheduleIdle();
+  }
+});
+
+pvReplay.addEventListener("click", () => {
+  if (!currentKey || !DEMOS[currentKey]) return;
+  clearTimeout(pvTimer);
+  clearTimeout(playTimer);
+  DEMOS[currentKey].play(0);
+});
+showIdle();
+
+/* ---------- плавный переход ---------- */
+const ov = document.getElementById("ov");
+const ovName = document.getElementById("ovName");
+const ovFill = document.getElementById("ovFill");
+const ovStatus = document.getElementById("ovStatus");
+let launching = false;
+
+function launchTo(href, title, stages) {
+  if (launching) return;
+  launching = true;
+  ov.classList.add("show");
+  ov.setAttribute("aria-hidden", "false");
+  ovName.textContent = title;
+  let i = 0;
+  (function next() {
+    if (i < stages.length) {
+      ovStatus.textContent = stages[i];
+      ovFill.style.width = ((i + 1) / stages.length) * 100 + "%";
+      i++;
+      setTimeout(next, reduceMotion ? 40 : Math.round(200 / stages.length));
+    } else {
+      setTimeout(() => { location.href = href; }, reduceMotion ? 20 : 50);
+    }
+  })();
+}
+
+document.querySelectorAll(".crow, .thumb, #pvOpen").forEach(el => {
+  el.addEventListener("click", e => {
+    const href = el.getAttribute("href");
+    if (el.classList.contains("is-wip") || !href || href === "#courses" || (el.id === "pvOpen" && (!currentKey || el.classList.contains("is-idle") || (DEMOS[currentKey] && DEMOS[currentKey].wip)))) {
+      e.preventDefault();
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    launchTo(href, el.dataset.name || "Открываем курс", ["Бип подключается…", "Загружаем уроки…", "Открываем!"]);
+  });
+});
+
+document.querySelectorAll("[data-home]").forEach(a => {
+  a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    launchTo(a.getAttribute("href"), "Возвращаемся на главную", ["Бип собирает вещи…", "Заводит моторчик…", "Едем домой!"]);
+  });
+});
+
+addEventListener("pageshow", () => {
+  launching = false;
+  ov.classList.remove("show");
+  ov.setAttribute("aria-hidden", "true");
+  ovFill.style.width = "0";
+  ovStatus.textContent = "Бип подключается…";
+});
+
+/* ---------- светлая / тёмная тема ---------- */
+(function () {
+  const root = document.documentElement, btn = document.getElementById("themeBtn");
+  function apply(t) {
+    root.setAttribute("data-theme", t);
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = t === "dark" ? "#0f141e" : "#e7ebf2";
+  }
+  apply(root.getAttribute("data-theme") || "light");
+  btn.addEventListener("click", () => {
+    const t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.classList.add("theme-anim");
+    apply(t);
+    try { localStorage.setItem("bip-theme", t); } catch (e) {}
+    setTimeout(() => root.classList.remove("theme-anim"), 400);
+  });
+  addEventListener("storage", e => {
+    if (e.key === "bip-theme" && (e.newValue === "dark" || e.newValue === "light")) apply(e.newValue);
+  });
+})();
+</script>
+</body>
+</html>
